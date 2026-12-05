@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173c68">
+<title>Christian Books & Gifts Store</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f6fa;
+ color:#222;
+}
+header{
+ background:linear-gradient(135deg,#102b50,#28649a);
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+}
+header h1{font-size:23px;margin:5px}
+header p{margin:8px;font-size:14px}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ padding:13px;
+ background:white;
+ position:sticky;
+ top:0;
+ box-shadow:0 2px 6px #ddd;
+}
+nav a{color:#173c68;text-decoration:none;font-weight:bold}
+.hero{
+ text-align:center;
+ padding:30px 15px;
+ background:#e5efff;
+}
+.hero h2{color:#173c68}
+.search{
+ width:90%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:25px;
+ margin:15px auto;
+ display:block;
+}
+h2.section{text-align:center;color:#173c68}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ padding:12px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:15px 10px;
+ text-align:center;
+ box-shadow:0 2px 8px #ddd;
+}
+.icon{font-size:45px}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:#666}
+button{
+ background:#176b42;
+ color:white;
+ border:0;
+ padding:11px 14px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+footer{
+ background:#102b50;
+ color:white;
+ text-align:center;
+ padding:25px 10px;
+ margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>✝ CHRISTIAN BOOKS & GIFTS STORE</h1>
+<p>God's Word • Faith • Love • Gifts</p>
+<p>📍 కంభం, ఆంధ్రప్రదేశ్</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to Our Store ❤️</h2>
+<p>మీకు కావలసిన క్రిస్టియన్ బుక్స్ & గిఫ్ట్స్ ఒకే చోట</p>
+<p>📖 Bibles | 🎁 Gifts | ✝ Cross</p>
+</section>
+
+<input class="search" id="search"
+placeholder="🔍 వస్తువుల కోసం వెతకండి..."
+oninput="searchProducts()">
+
+<h2 class="section" id="products">Our Products</h2>
+
+<div class="products" id="productList">
+
+<div class="card">
+<div class="icon">📖</div>
+<h3>తెలుగు బైబిల్</h3>
+<p>Telugu Holy Bible</p>
+<button onclick="order('తెలుగు బైబిల్')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📘</div>
+<h3>English Bible</h3>
+<p>Holy Bible</p>
+<button onclick="order('English Bible')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🎁</div>
+<h3>Christian Gifts</h3>
+<p>Special Gift Items</p>
+<button onclick="order('Christian Gifts')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">✝️</div>
+<h3>Cross Pendants</h3>
+<p>Christian Cross</p>
+<button onclick="order('Cross Pendants')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🖼️</div>
+<h3>Bible Verse Frames</h3>
+<p>God's Word Frames</p>
+<button onclick="order('Bible Verse Frames')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🎵</div>
+<h3>Song Books</h3>
+<p>Christian Song Books</p>
+<button onclick="order('Song Books')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🔖</div>
+<h3>Bible Bookmarks</h3>
+<p>Beautiful Bookmarks</p>
+<button onclick="order('Bible Bookmarks')">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🍇</div>
+<h3>Communion Items</h3>
+<p>Church Communion Items</p>
+<button onclick="order('Communion Items')">Order Now</button>
+</div>
+
+</div>
+
+<section id="contact" style="text-align:center;padding:20px">
+<h2>Contact Us</h2>
+<p>CHRISTIAN BOOKS & GIFTS STORE</p>
+<p>📍 కంభం, ఆంధ్రప్రదేశ్</p>
+<p>📞 9704363677</p>
+<button onclick="window.open('https://wa.me/919704363677','_blank')">
+WhatsApp Contact
+</button>
+</section>
+
+<footer>
+<h3>CHRISTIAN BOOKS & GIFTS STORE</h3>
+<p>Thank You for Visiting Our Store ❤️</p>
+<p>Jesus Christ is Lord</p>
+</footer>
+
+<script>
+function order(product){
+let message="నాకు "+product+" కావాలి. వివరాలు మరియు ధర తెలియజేయండి.";
+window.open("https://wa.me/919704363677?text="+encodeURIComponent(message),"_blank");
+}
+
+function searchProducts(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+});
+}
+</script>
+
+</body>
+</html>
