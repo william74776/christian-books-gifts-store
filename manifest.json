@@ -1,30 +1,22 @@
 {
   "name": "Christian Books & Gifts Store",
   "short_name": "Christian Store",
-  "description": "Buy Telugu Bibles, Christian Books, Gifts, Song Books and Worship Items.",
   "start_url": "/christian-books-gifts-store/",
   "scope": "/christian-books-gifts-store/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#d4af37",
-  "lang": "en-IN",
-  "categories": [
-    "shopping",
-    "books"
-  ],
+  "theme_color": "#173c68",
   "icons": [
     {
-      "src": "/christian-books-gifts-store/icon-192.png"
+      "src": "/christian-books-gifts-store/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
-    {"src": "/christian-books-gifts-store/icon-512.png"
-      "src": 
+    {
+      "src": "/christian-books-gifts-store/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
