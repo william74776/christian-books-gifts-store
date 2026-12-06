@@ -20,8 +20,8 @@
       "type": "image/png",
       "purpose": "any"
     },
-    {
-      "src": "/christian-books-gifts-store/icon-512.png"
+    {"src": "/christian-books-gifts-store/icon-512.png"
+      "src": 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
