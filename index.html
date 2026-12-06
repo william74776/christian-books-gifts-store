@@ -198,6 +198,47 @@ card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
 });
 }
 </script>
+<button id="installBtn" style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:#176b42;
+color:white;
+padding:15px 20px;
+border:0;
+border-radius:30px;
+font-size:16px;
+z-index:9999;">
+📲 Install App
+</button>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+installBtn.style.display = "none";
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  installBtn.style.display = "block";
+});
+
+installBtn.addEventListener("click", async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert("Chrome Menu > Add to Home Screen ఎంపికను ఉపయోగించండి.");
+  }
+});
+</script>
 </body>
 </html>
