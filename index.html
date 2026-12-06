@@ -1,255 +1,152 @@
 <!DOCTYPE html>
-<html lang="te">
-<head> 
- <body>
-<meta charset="UTF-8"> 
- <link rel="manifest" href="/christian-books-gifts-store/manifest.json">
- <title>Christian Books Gifts Store</title>
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#ffffff">
-
-<link rel="icon" href="icon-192.png">
-
-</head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#173c68">
-<title>Christian Books & Gifts Store</title>
+<meta name="theme-color" content="#172554">
+<title>Christian Books Gifts Store</title>
+<link rel="manifest" href="/christian-books-gifts-store/manifest.json">
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f6fa;
- color:#222;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6fb;color:#222}
 header{
- background:linear-gradient(135deg,#102b50,#28649a);
- color:white;
- text-align:center;
- padding:25px 12px;
+background:linear-gradient(135deg,#172554,#2563eb);
+color:white;padding:25px 18px;border-radius:0 0 25px 25px;
 }
-header h1{font-size:23px;margin:5px}
-header p{margin:8px;font-size:14px}
-nav{
- display:flex;
- justify-content:center;
- gap:18px;
- padding:13px;
- background:white;
- position:sticky;
- top:0;
- box-shadow:0 2px 6px #ddd;
+header h2{font-size:23px}
+header p{margin-top:7px;font-size:13px}
+.search{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;font-size:15px}
+.banner{
+margin:18px;padding:25px;border-radius:18px;
+background:linear-gradient(135deg,#f5d78e,#fff1c4);
+text-align:center;color:#382500;
 }
-nav a{color:#173c68;text-decoration:none;font-weight:bold}
-.hero{
- text-align:center;
- padding:30px 15px;
- background:#e5efff;
+.banner h2{font-size:23px}
+.banner p{margin-top:8px}
+h3{margin:20px 18px 12px}
+.categories{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;padding:0 15px;
 }
-.hero h2{color:#173c68}
-.search{
- width:90%;
- padding:13px;
- border:1px solid #ccc;
- border-radius:25px;
- margin:15px auto;
- display:block;
+.cat{
+background:white;padding:18px 5px;text-align:center;
+border-radius:14px;box-shadow:0 3px 10px #ddd;
+font-size:14px;
 }
-h2.section{text-align:center;color:#173c68}
+.cat span{display:block;font-size:28px;margin-bottom:8px}
 .products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- padding:12px;
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:14px;padding:0 15px 20px;
 }
-.card{
- background:white;
- border-radius:12px;
- padding:15px 10px;
- text-align:center;
- box-shadow:0 2px 8px #ddd;
+.product{
+background:white;border-radius:15px;padding:14px;
+text-align:center;box-shadow:0 3px 10px #ddd;
 }
-.icon{font-size:45px}
-.card h3{font-size:16px}
-.card p{font-size:13px;color:#666}
+.product .pic{font-size:55px;padding:12px}
+.product h4{font-size:15px;margin:8px}
+.price{color:#15803d;font-weight:bold;margin:8px}
 button{
- background:#176b42;
- color:white;
- border:0;
- padding:11px 14px;
- border-radius:7px;
- font-weight:bold;
- cursor:pointer;
+background:#1d4ed8;color:white;border:0;
+padding:10px 15px;border-radius:8px;
+cursor:pointer;
 }
-footer{
- background:#102b50;
- color:white;
- text-align:center;
- padding:25px 10px;
- margin-top:25px;
+.contact{
+margin:18px;padding:20px;background:#172554;
+color:white;border-radius:15px;text-align:center;
 }
+.contact a{color:#ffdf80;text-decoration:none}
+footer{text-align:center;padding:20px;color:#666;font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>✝ CHRISTIAN BOOKS & GIFTS STORE</h1>
-<p>God's Word • Faith • Love • Gifts</p>
-<p>📍 కంభం, ఆంధ్రప్రదేశ్</p>
+<h2>✝ CHRISTIAN BOOKS</h2>
+<p>GIFTS STORE | కంభం</p>
+<input class="search" id="search" placeholder="Search Books & Gifts...">
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<section class="hero" id="home">
-<h2>Welcome to Our Store ❤️</h2>
-<p>మీకు కావలసిన క్రిస్టియన్ బుక్స్ & గిఫ్ట్స్ ఒకే చోట</p>
-<p>📖 Bibles | 🎁 Gifts | ✝ Cross</p>
-</section>
-
-<input class="search" id="search"
-placeholder="🔍 వస్తువుల కోసం వెతకండి..."
-oninput="searchProducts()">
-
-<h2 class="section" id="products">Our Products</h2>
-
-<div class="products" id="productList">
-
-<div class="card">
-<div class="icon">📖</div>
-<h3>తెలుగు బైబిల్</h3>
-<p>Telugu Holy Bible</p>
-<button onclick="order('తెలుగు బైబిల్')">Order Now</button>
+<div class="banner">
+<h2>🙏 Welcome to Our Store</h2>
+<p>God's Word • Books • Gifts • Accessories</p>
+<p><b>Special Collections Available</b></p>
 </div>
 
-<div class="card">
-<div class="icon">📘</div>
-<h3>English Bible</h3>
-<p>Holy Bible</p>
-<button onclick="order('English Bible')">Order Now</button>
+<h3>Shop By Category</h3>
+
+<div class="categories">
+<div class="cat"><span>📖</span>Bibles</div>
+<div class="cat"><span>🎁</span>Gifts</div>
+<div class="cat"><span>✝️</span>Cross Items</div>
+<div class="cat"><span>🖼️</span>Verse Frames</div>
+<div class="cat"><span>🎵</span>Song Books</div>
+<div class="cat"><span>📿</span>Accessories</div>
 </div>
 
-<div class="card">
-<div class="icon">🎁</div>
-<h3>Christian Gifts</h3>
-<p>Special Gift Items</p>
-<button onclick="order('Christian Gifts')">Order Now</button>
+<h3>Our Products</h3>
+
+<div class="products" id="products">
+
+<div class="product">
+<div class="pic">📖</div>
+<h4>Telugu Holy Bible</h4>
+<div class="price">Contact for Price</div>
+<button onclick="order('Telugu Holy Bible')">Order Now</button>
 </div>
 
-<div class="card">
-<div class="icon">✝️</div>
-<h3>Cross Pendants</h3>
-<p>Christian Cross</p>
+<div class="product">
+<div class="pic">🎁</div>
+<h4>Christian Gift Items</h4>
+<div class="price">Contact for Price</div>
+<button onclick="order('Christian Gift Items')">Order Now</button>
+</div>
+
+<div class="product">
+<div class="pic">✝️</div>
+<h4>Cross Pendants</h4>
+<div class="price">Contact for Price</div>
 <button onclick="order('Cross Pendants')">Order Now</button>
 </div>
 
-<div class="card">
-<div class="icon">🖼️</div>
-<h3>Bible Verse Frames</h3>
-<p>God's Word Frames</p>
+<div class="product">
+<div class="pic">🖼️</div>
+<h4>Bible Verse Frames</h4>
+<div class="price">Contact for Price</div>
 <button onclick="order('Bible Verse Frames')">Order Now</button>
 </div>
 
-<div class="card">
-<div class="icon">🎵</div>
-<h3>Song Books</h3>
-<p>Christian Song Books</p>
-<button onclick="order('Song Books')">Order Now</button>
 </div>
 
-<div class="card">
-<div class="icon">🔖</div>
-<h3>Bible Bookmarks</h3>
-<p>Beautiful Bookmarks</p>
-<button onclick="order('Bible Bookmarks')">Order Now</button>
-</div>
-
-<div class="card">
-<div class="icon">🍇</div>
-<h3>Communion Items</h3>
-<p>Church Communion Items</p>
-<button onclick="order('Communion Items')">Order Now</button>
-</div>
-
-</div>
-
-<section id="contact" style="text-align:center;padding:20px">
-<h2>Contact Us</h2>
-<p>CHRISTIAN BOOKS & GIFTS STORE</p>
-<p>📍 కంభం, ఆంధ్రప్రదేశ్</p>
+<div class="contact">
+<h3>Visit Our Store</h3>
+<p>Christian Books Gifts Store</p>
+<p>Markapuram Road, Y Junction, Kambham</p>
+<br>
 <p>📞 9704363677</p>
-<button onclick="window.open('https://wa.me/919704363677','_blank')">
-WhatsApp Contact
-</button>
-</section>
+<br>
+<a href="https://wa.me/919704363677">WhatsApp Order</a>
+</div>
 
 <footer>
-<h3>CHRISTIAN BOOKS & GIFTS STORE</h3>
-<p>Thank You for Visiting Our Store ❤️</p>
-<p>Jesus Christ is Lord</p>
+© 2026 Christian Books Gifts Store<br>
+All Rights Reserved
 </footer>
 
 <script>
 function order(product){
-let message="నాకు "+product+" కావాలి. వివరాలు మరియు ధర తెలియజేయండి.";
-window.open("https://wa.me/919704363677?text="+encodeURIComponent(message),"_blank");
+let message="Hello, I want to order: "+product;
+window.open("https://wa.me/919704363677?text="+encodeURIComponent(message));
 }
 
-function searchProducts(){
-let value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+document.getElementById("search").addEventListener("input",function(){
+let value=this.value.toLowerCase();
+document.querySelectorAll(".product").forEach(function(item){
+item.style.display=item.innerText.toLowerCase().includes(value)?"block":"none";
 });
-}
-</script>
-<button id="installBtn" style="
-position:fixed;
-bottom:20px;
-right:20px;
-background:#176b42;
-color:white;
-padding:15px 20px;
-border:0;
-border-radius:30px;
-font-size:16px;
-z-index:9999;">
-📲 Install App
-</button>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/christian-books-gifts-store/service-worker.js");;
-  });
-}
-
-let deferredPrompt;
-const installBtn = document.getElementById("installBtn");
-
-installBtn.style.display = "none";
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredPrompt = event;
-  installBtn.style.display = "block";
-});
-
-installBtn.addEventListener("click", async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-  } else {
-    alert("Chrome Menu > Add to Home Screen ఎంపికను ఉపయోగించండి.");
-  }
 });
 </script>
+
 </body>
 </html>
