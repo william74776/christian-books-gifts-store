@@ -10,123 +10,295 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f6fb;color:#222}
+
 header{
 background:linear-gradient(135deg,#172554,#2563eb);
-color:white;padding:25px 18px;border-radius:0 0 25px 25px;
+color:white;padding:25px 18px;text-align:center;
 }
-header h2{font-size:23px}
+
+header h2{font-size:22px}
 header p{margin-top:7px;font-size:13px}
-.search{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;font-size:15px}
+
+.search{
+margin-top:18px;width:100%;padding:14px;
+border:0;border-radius:12px;font-size:15px;
+}
+
 .banner{
 margin:18px;padding:25px;border-radius:18px;
 background:linear-gradient(135deg,#f5d78e,#fff1c4);
 text-align:center;color:#382500;
 }
+
 .banner h2{font-size:23px}
 .banner p{margin-top:8px}
+
 h3{margin:20px 18px 12px}
+
 .categories{
-display:grid;grid-template-columns:repeat(3,1fr);
+display:grid;
+grid-template-columns:repeat(3,1fr);
 gap:12px;padding:0 15px;
 }
+
 .cat{
-background:white;padding:18px 5px;text-align:center;
-border-radius:14px;box-shadow:0 3px 10px #ddd;
-font-size:14px;
+background:white;padding:15px 5px;
+text-align:center;border-radius:14px;
+box-shadow:0 3px 10px #ddd;
+font-size:13px;cursor:pointer;
 }
-.cat span{display:block;font-size:28px;margin-bottom:8px}
+
+.cat span{display:block;font-size:27px;margin-bottom:8px}
+
+.cat.active{
+background:#dbeafe;
+border:2px solid #2563eb;
+}
+
 .products{
-display:grid;grid-template-columns:repeat(2,1fr);
+display:grid;
+grid-template-columns:repeat(2,1fr);
 gap:14px;padding:0 15px 20px;
 }
+
 .product{
 background:white;border-radius:15px;padding:14px;
 text-align:center;box-shadow:0 3px 10px #ddd;
+cursor:pointer;
 }
-.product .pic{font-size:55px;padding:12px}
-.product h4{font-size:15px;margin:8px}
+
+.product .pic{font-size:48px;padding:12px}
+.product h4{font-size:14px;margin:8px}
 .price{color:#15803d;font-weight:bold;margin:8px}
+
 button{
 background:#1d4ed8;color:white;border:0;
 padding:10px 15px;border-radius:8px;
 cursor:pointer;
 }
+
 .contact{
-margin:18px;padding:20px;background:#172554;
-color:white;border-radius:15px;text-align:center;
+margin:18px;padding:20px;
+background:#172554;color:white;
+border-radius:15px;text-align:center;
 }
+
 .contact a{color:#ffdf80;text-decoration:none}
+
 footer{text-align:center;padding:20px;color:#666;font-size:13px}
+
+/* PRODUCT DETAILS */
+
+#details{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+z-index:1000;
+padding:20px;
+overflow-y:auto;
+}
+
+.details-box{
+background:white;
+max-width:420px;
+margin:35px auto;
+padding:25px;
+border-radius:18px;
+text-align:center;
+}
+
+.details-pic{
+font-size:85px;
+margin:15px;
+}
+
+.details-box h2{margin:12px 0}
+
+.details-box p{
+margin:12px 0;
+line-height:1.6;
+}
+
+.details-price{
+font-size:20px;
+color:#15803d;
+font-weight:bold;
+margin:15px;
+}
+
+.whatsapp{
+background:#16a34a;
+margin:10px;
+}
+
+.close{
+background:#64748b;
+margin:10px;
+}
+
+@media(max-width:350px){
+.categories{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>✝ CHRISTIAN BOOKS</h2>
-<p>GIFTS STORE | కంభం</p>
-<input class="search" id="search" placeholder="Search Books & Gifts...">
+<h2>✝ CHRISTIAN BOOKS & GIFTS STORE</h2>
+<p>God's Word • Faith • Love • Gifts</p>
+<p>📍 కంభం, ఆంధ్రప్రదేశ్</p>
+<input class="search" id="search"
+placeholder="🔍 Search Books & Gifts...">
 </header>
 
 <div class="banner">
-<h2>🙏 Welcome to Our Store</h2>
-<p>God's Word • Books • Gifts • Accessories</p>
-<p><b>Special Collections Available</b></p>
+<h2>🙏 Welcome to Our Store ❤️</h2>
+<p>మీకు కావలసిన క్రిస్టియన్ బుక్స్ & గిఫ్ట్స్ ఒకే చోట</p>
+<p>📖 Bibles | 🎁 Gifts | ✝ Cross</p>
 </div>
 
 <h3>Shop By Category</h3>
 
 <div class="categories">
-<div class="cat"><span>📖</span>Bibles</div>
-<div class="cat"><span>🎁</span>Gifts</div>
-<div class="cat"><span>✝️</span>Cross Items</div>
-<div class="cat"><span>🖼️</span>Verse Frames</div>
-<div class="cat"><span>🎵</span>Song Books</div>
-<div class="cat"><span>📿</span>Accessories</div>
+
+<div class="cat" onclick="filterCategory('Bibles',this)">
+<span>📖</span>Bibles
 </div>
 
-<h3>Our Products</h3>
+<div class="cat" onclick="filterCategory('Gifts',this)">
+<span>🎁</span>Gifts
+</div>
+
+<div class="cat" onclick="filterCategory('Cross Items',this)">
+<span>✝️</span>Cross Items
+</div>
+
+<div class="cat" onclick="filterCategory('Frames',this)">
+<span>🖼️</span>Verse Frames
+</div>
+
+<div class="cat" onclick="filterCategory('Song Books',this)">
+<span>🎵</span>Song Books
+</div>
+
+<div class="cat" onclick="filterCategory('Accessories',this)">
+<span>📿</span>Accessories
+</div>
+
+</div>
+
+<h3 id="productHeading">Our Products</h3>
 
 <div class="products" id="products">
 
-<div class="product">
+<div class="product" data-category="Bibles"
+onclick="showDetails(0)">
 <div class="pic">📖</div>
 <h4>Telugu Holy Bible</h4>
 <div class="price">Contact for Price</div>
-<button onclick="order('Telugu Holy Bible')">Order Now</button>
+<button onclick="event.stopPropagation();order(0)">Order Now</button>
 </div>
 
-<div class="product">
+<div class="product" data-category="Bibles"
+onclick="showDetails(1)">
+<div class="pic">📘</div>
+<h4>English Holy Bible</h4>
+<div class="price">Contact for Price</div>
+<button onclick="event.stopPropagation();order(1)">Order Now</button>
+</div>
+
+<div class="product" data-category="Gifts"
+onclick="showDetails(2)">
 <div class="pic">🎁</div>
 <h4>Christian Gift Items</h4>
 <div class="price">Contact for Price</div>
-<button onclick="order('Christian Gift Items')">Order Now</button>
+<button onclick="event.stopPropagation();order(2)">Order Now</button>
 </div>
 
-<div class="product">
+<div class="product" data-category="Cross Items"
+onclick="showDetails(3)">
 <div class="pic">✝️</div>
 <h4>Cross Pendants</h4>
 <div class="price">Contact for Price</div>
-<button onclick="order('Cross Pendants')">Order Now</button>
+<button onclick="event.stopPropagation();order(3)">Order Now</button>
 </div>
 
-<div class="product">
+<div class="product" data-category="Frames"
+onclick="showDetails(4)">
 <div class="pic">🖼️</div>
 <h4>Bible Verse Frames</h4>
 <div class="price">Contact for Price</div>
-<button onclick="order('Bible Verse Frames')">Order Now</button>
+<button onclick="event.stopPropagation();order(4)">Order Now</button>
 </div>
 
+<div class="product" data-category="Song Books"
+onclick="showDetails(5)">
+<div class="pic">🎵</div>
+<h4>Christian Song Books</h4>
+<div class="price">Contact for Price</div>
+<button onclick="event.stopPropagation();order(5)">Order Now</button>
+</div>
+
+<div class="product" data-category="Accessories"
+onclick="showDetails(6)">
+<div class="pic">📿</div>
+<h4>Bible Bookmarks</h4>
+<div class="price">Contact for Price</div>
+<button onclick="event.stopPropagation();order(6)">Order Now</button>
+</div>
+
+<div class="product" data-category="Accessories"
+onclick="showDetails(7)">
+<div class="pic">🍇</div>
+<h4>Communion Items</h4>
+<div class="price">Contact for Price</div>
+<button onclick="event.stopPropagation();order(7)">Order Now</button>
+</div>
+
+</div>
+
+<!-- PRODUCT DETAILS POPUP -->
+
+<div id="details">
+<div class="details-box">
+
+<div class="details-pic" id="detailPic">📖</div>
+
+<h2 id="detailName">Product Name</h2>
+
+<div class="details-price" id="detailPrice">
+Contact for Price
+</div>
+
+<p id="detailDescription">
+Christian Products Available at Our Store.
+</p>
+
+<button class="whatsapp" onclick="order(currentProduct)">
+📲 Order on WhatsApp
+</button>
+
+<br>
+
+<button class="close" onclick="closeDetails()">
+✖ Close
+</button>
+
+</div>
 </div>
 
 <div class="contact">
 <h3>Visit Our Store</h3>
-<p>Christian Books Gifts Store</p>
-<p>Markapuram Road, Y Junction, Kambham</p>
+<p>CHRISTIAN BOOKS & GIFTS STORE</p>
+<p>📍 మార్కాపురం రోడ్, వై జంక్షన్, కంభం</p>
 <br>
 <p>📞 9704363677</p>
 <br>
-<a href="https://wa.me/919704363677">WhatsApp Order</a>
+<a href="https://wa.me/919704363677">
+WhatsApp Contact
+</a>
 </div>
 
 <footer>
@@ -135,17 +307,145 @@ All Rights Reserved
 </footer>
 
 <script>
-function order(product){
-let message="Hello, I want to order: "+product;
-window.open("https://wa.me/919704363677?text="+encodeURIComponent(message));
+
+const productData = [
+
+{
+name:"Telugu Holy Bible",
+pic:"📖",
+price:"Contact for Price",
+description:"తెలుగు పరిశుద్ధ బైబిల్ అందుబాటులో కలదు."
+},
+
+{
+name:"English Holy Bible",
+pic:"📘",
+price:"Contact for Price",
+description:"English Holy Bible available at our store."
+},
+
+{
+name:"Christian Gift Items",
+pic:"🎁",
+price:"Contact for Price",
+description:"Special Christian gifts and beautiful gift items."
+},
+
+{
+name:"Cross Pendants",
+pic:"✝️",
+price:"Contact for Price",
+description:"Beautiful Christian Cross Pendants available."
+},
+
+{
+name:"Bible Verse Frames",
+pic:"🖼️",
+price:"Contact for Price",
+description:"God's Word Bible Verse Frames."
+},
+
+{
+name:"Christian Song Books",
+pic:"🎵",
+price:"Contact for Price",
+description:"Christian devotional and worship song books."
+},
+
+{
+name:"Bible Bookmarks",
+pic:"📿",
+price:"Contact for Price",
+description:"Beautiful Bible bookmarks available."
+},
+
+{
+name:"Communion Items",
+pic:"🍇",
+price:"Contact for Price",
+description:"Church communion items available."
+}
+
+];
+
+let currentProduct=0;
+
+function showDetails(index){
+
+currentProduct=index;
+
+let p=productData[index];
+
+document.getElementById("detailPic").innerText=p.pic;
+document.getElementById("detailName").innerText=p.name;
+document.getElementById("detailPrice").innerText=p.price;
+document.getElementById("detailDescription").innerText=p.description;
+
+document.getElementById("details").style.display="block";
+
+}
+
+function closeDetails(){
+document.getElementById("details").style.display="none";
+}
+
+function order(index){
+
+let p=productData[index];
+
+let message="Hello, I want to order: "+p.name;
+
+window.open(
+"https://wa.me/919704363677?text="+encodeURIComponent(message),
+"_blank"
+);
+
+}
+
+function filterCategory(category,element){
+
+document.querySelectorAll(".cat").forEach(function(cat){
+cat.classList.remove("active");
+});
+
+element.classList.add("active");
+
+document.querySelectorAll(".product").forEach(function(item){
+
+item.style.display=
+item.dataset.category===category?"block":"none";
+
+});
+
+document.getElementById("productHeading").innerText=category;
+
+document.getElementById("search").value="";
+
 }
 
 document.getElementById("search").addEventListener("input",function(){
+
 let value=this.value.toLowerCase();
+
 document.querySelectorAll(".product").forEach(function(item){
-item.style.display=item.innerText.toLowerCase().includes(value)?"block":"none";
+
+item.style.display=
+item.innerText.toLowerCase().includes(value)?"block":"none";
+
 });
+
+document.querySelectorAll(".cat").forEach(function(cat){
+cat.classList.remove("active");
 });
+
+document.getElementById("productHeading").innerText="Search Results";
+
+});
+
+document.getElementById("details").addEventListener("click",function(e){
+if(e.target===this) closeDetails();
+});
+
 </script>
 
 </body>
